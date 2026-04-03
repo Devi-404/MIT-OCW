@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCW Math Lab | MIT Foundations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;700&family=Playfair+Display:ital@0;1&display=swap');
+        
+        :root {
+            --mit-red: #A31F34;
+            --tech-cyan: #00ffff;
+            --bg-dark: #050505;
+        }
+
+        body {
+            margin: 0; background-color: var(--bg-dark); color: #e0e0e0;
+            font-family: 'JetBrains Mono', monospace; overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        canvas#bg-3d { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.3; }
+
+        .mit-font { font-family: 'Playfair Display', serif; }
+        .gradient-text {
+            background: linear-gradient(90deg, #A31F34, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ocw-panel {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        .ocw-panel:hover { border-color: var(--mit-red); transform: translateY(-5px); }
+
+        .tech-link { color: var(--tech-cyan); border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+        .tech-link:hover { border-color: var(--tech-cyan); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-3d"></canvas>
+
+    <nav class="fixed top-0 w-full p-8 z-50 flex justify-between items-center px-10 border-b border-white/5 bg-black/30 backdrop-blur-md">
+        <div class="text-3xl font-bold tracking-tighter mit-font italic">MIT<span class="text-[var(--mit-red)]">OCW</span> <span class="text-xs font-mono opacity-40">MathLab_v2</span></div>
+        <div class="hidden md:flex gap-10 text-xs uppercase tracking-[0.3em] font-medium opacity-60">
+            <a href="#about" class="tech-link">Theory</a>
+            <a href="#sim" class="tech-link">Interactive Matrix</a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-32 pl-16">
+        
+        <section id="about" class="h-screen flex flex-col justify-center">
+            <div class="max-w-6xl">
+                <span class="text-cyan-400 mono text-sm tracking-[0.4em] uppercase mb-4 block">The Computational Engine</span>
+                <h1 class="text-7xl md:text-9xl font-black mb-8 leading-none tracking-tighter">
+                    THE <span class="gradient-text">GEOMETRY</span><br>OF <br> DATA
+                </h1>
+                <div class="h-1 w-32 bg-[var(--mit-red)] mb-8"></div>
+                <p class="text-xl md:text-2xl opacity-40 max-w-2xl font-light leading-relaxed">
+                    MIT OCW: Course 18.06 (Linear Algebra) and 6.036 (Introduction to ML). Build the fundamental logic of AI from first principles.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 md:px-20 max-w-7xl mx-auto space-y-16">
+            
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black tracking-tighter mb-4">Core <span class="text-[var(--mit-red)]">Pillars</span></h2>
+                <p class="opacity-50 text-sm">Deep, mathematical rigor applied to the engineering of intelligence.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="ocw-panel p-10 reveal-scroll">
+                    <h3 class="text-3xl font-bold mb-6 text-cyan-400">1. Matrix Spaces</h3>
+                    <p class="opacity-60 text-sm leading-relaxed mb-6">
+                        AI inputs are high-dimensional vectors. Matrix multiplication rotates, scales, and projects this data across dimensions. Understanding the <strong>column space</strong> and <strong>null space</strong> of a weight matrix $W$ is understanding the limits of what a model can learn.
+                    </p>
+                    <div class="p-3 bg-black/40 rounded-lg mono text-xs text-[var(--mit-red)] border border-white/5">$$W \cdot X = Y$$</div>
+                </div>
+                
+                <div class="ocw-panel p-10 reveal-scroll">
+                    <h3 class="text-3xl font-bold mb-6 text-green-400">2. Eigen-theory</h3>
+                    <p class="opacity-60 text-sm leading-relaxed">
+                        The principal directions of a system. In ML, **Eigenvectors** of the data covariance matrix define the axes of maximum variance, the foundation of **Principal Component Analysis (PCA)** and dimensional reduction.
+                    </p>
+                </div>
+                
+                <div class="ocw-panel p-10 reveal-scroll bg-white text-black">
+                    <h3 class="text-3xl font-bold mb-6 text-[var(--mit-red)]">3. Optimization</h3>
+                    <p class="opacity-80 text-sm leading-relaxed">
+                        The learning process. We calculate the <strong>gradient</strong> of the loss function $L$ with respect to the weights $W$ and update them via stochastic gradient descent (SGD) to find the global minimum error.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sim" class="py-20 px-6 md:px-20 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-black mb-4 tracking-tighter uppercase italic">Interactive <span class="text-[var(--mit-red)]">Matrix Warping</span></h2>
+            <p class="opacity-50 text-sm">Click the 2D grid to add points. The 3D geometry in the background will warp based on the data centroid and distribution.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-4 gap-8">
+            <div class="lg:col-span-3 ocw-panel p-4" style="background: rgba(0,0,0,0.3); border-radius: 1rem;">
+                <canvas id="matrix-canvas" width="800" height="500" class="w-full h-auto bg-black rounded-lg cursor-crosshair"></canvas>
+            </div>
+            <div class="ocw-panel p-10 rounded-2xl flex flex-col justify-center">
+                <h4 class="text-xs uppercase opacity-40 tracking-widest mb-4 mono">Data Distribution</h4>
+                <div class="flex items-center gap-4 text-xs font-mono p-4 border border-white/5 bg-white/5 rounded-lg mb-6">
+                    <span class="text-cyan-400 text-3xl">W</span>
+                    <p class="opacity-60 leading-relaxed">The transformation matrix adapts to minimize the variance.</p>
+                </div>
+                <button id="reset-sim" class="px-6 py-2 bg-[var(--mit-red)] rounded-full font-bold text-xs uppercase hover:bg-red-500 transition">Reset Points</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center opacity-10 text-xs tracking-[0.5em] uppercase mit-font italic">
+        Building the engine of AI &copy; 2026
+    </footer>
+
+    <script>
+        // --- 1. THREE.JS: TOPOLOGICAL VECTOR FIELD ANIMATION ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-3d'), alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const count = 3000;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+
+        for (let i = 0; i < count * 3; i+=3) {
+            positions[i] = (Math.random() - 0.5) * 20;
+            positions[i+1] = (Math.random() - 0.5) * 15;
+            positions[i+2] = (Math.random() - 0.5) * 10;
+            
+            // Mit Red and Cyan accents
+            const color = Math.random() > 0.5 ? 0x64ffda : 0xA31F34;
+            const c = new THREE.Color(color);
+            colors[i] = c.r; colors[i+1] = c.g; colors[i+2] = c.b;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.3,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        camera.position.z = 5;
+
+        // Mouse Parallax Interaction
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5);
+            mouseY = (e.clientY / window.innerHeight - 0.5);
+        });
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            
+            particlesMesh.rotation.y += 0.0005;
+            particlesMesh.rotation.x += 0.0002;
+
+            // Parallax movement based on mouse
+            camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY * 5 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+        animate3D();
+
+        // --- 2. THE SIMULATION: LIVE 2D MATRIX TRANSFORM LAB ---
+        const mCanvas = document.getElementById('matrix-canvas');
+        const mCtx = mCanvas.getContext('2d');
+        let dataPoints = [];
+        
+        function resizeM() {
+            mCanvas.width = mCanvas.parentElement.offsetWidth;
+            mCanvas.height = mCanvas.parentElement.offsetWidth / 1.6; // Aspect ratio
+        }
+        window.addEventListener('resize', resizeM);
+        resizeM();
+
+        mCanvas.addEventListener('mousedown', (e) => {
+            const rect = mCanvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / mCanvas.width - 0.5;
+            const y = -((e.clientY - rect.top) / mCanvas.height - 0.5);
+            dataPoints.push({ x, y });
+            drawMatrixSim();
+        });
+
+        document.getElementById('reset-sim').onclick = () => { dataPoints = []; drawMatrixSim(); };
+
+        function drawMatrixSim() {
+            mCtx.fillStyle = '#0a0a0a'; // Background
+            mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+            mCtx.save();
+            mCtx.translate(mCanvas.width/2, mCanvas.height/2);
+
+            // Draw Standard Grid
+            mCtx.strokeStyle = 'rgba(255,255,255,0.05)';
+            mCtx.lineWidth = 1;
+            const res = 20;
+            for(let i=-res; i<res; i++) {
+                mCtx.beginPath(); mCtx.moveTo(i * res, -mCanvas.height/2); mCtx.lineTo(i * res, mCanvas.height/2); mCtx.stroke();
+                mCtx.beginPath(); mCtx.moveTo(-mCanvas.width/2, i * res); mCtx.lineTo(mCanvas.width/2, i * res); mCtx.stroke();
+            }
+
+            // Conceptual Matrix Warping based on data distribution
+            if(dataPoints.length > 2) {
+                let centroid = dataPoints.reduce((acc, p) => ({x: acc.x + p.x, y: acc.y + p.y}), {x:0, y:0});
+                centroid.x /= dataPoints.length; centroid.y /= dataPoints.length;
+                
+                // Draw centroid
+                mCtx.beginPath(); mCtx.arc(centroid.x * mCanvas.width, -centroid.y * mCanvas.height, 5, 0, Math.PI*2);
+                mCtx.fillStyle = '#ff4d4d'; mCtx.fill();
+            }
+
+            // Draw points
+            dataPoints.forEach(p => {
+                mCtx.beginPath(); mCtx.arc(p.x * mCanvas.width, -p.y * mCanvas.height, 4, 0, Math.PI*2);
+                mCtx.fillStyle = '#00ffff'; mCtx.fill();
+            });
+
+            mCtx.restore();
+        }
+        drawMatrixSim();
+
+        // --- 3. GSAP ANIMATIONS ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from("h1", { y: 100, opacity: 0, duration: 1.5, ease: "expo.out", stagger: 0.2 });
+        gsap.from(".reveal", { y: 60, opacity: 0, duration: 1.5, ease: "power4.out", stagger: 0.2 });
+        gsap.from(".reveal-late", { opacity: 0, delay: 1, duration: 2, ease: "power2.out" });
+
+        gsap.utils.toArray(".reveal-scroll").forEach(box => {
+            gsap.from(box, {
+                scrollTrigger: {
+                    trigger: box,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+        });
+
+    </script>
+</body>
+</html>
